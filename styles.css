@@ -526,3 +526,95 @@ body.iframe-page {
 	padding: 10px;
 }
 
+
+
+/* CONTENEUR */
+.tabs1-container1 {
+	margin-top: 210px;
+    width: 100%;
+}
+.tabs1-container1 h1{
+	margin: 0;
+	margin-bottom: 6px;
+	color: var(--txt2);
+	font-family: var(--font2);
+	font-size: var(--size4);
+	font-weight: 800;
+}
+.tabs1-container1 h2{
+	margin: 0;
+	margin-bottom: 3px;
+	color: var(--txt2);
+	font-family: var(--font2);
+	font-size: var(--size4);
+	font-variant: small-caps;
+	font-weight: 800;
+}
+.tabs1-container1 p{
+	margin: 0;
+	margin-bottom: 8px;
+	line-height: 1.2;
+}
+.tabs1-container1 p span{
+	font-weight: 600;
+	margin: 0 !important;
+	display: inline !important;
+	font-variant: normal !important;
+	line-height: 1.4;
+}
+.tabs1-container1 span{
+	margin: 10px 0 5px 0;
+	border-bottom: 1px solid var(--txt2);
+	display: block;
+	font-variant: small-caps;
+	color: var(--txt2);
+	font-weight: 600;
+}
+
+
+/* LES 5 DIV COTE A COTE */
+.tabs1-menu1 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    width: 100%;
+}
+/* DIV DU MENU */
+.tabs1-menu1 .tab {
+    display: flex;
+    padding: 0;
+    cursor: pointer;
+    transition: .3s;
+	opacity: 1;
+}
+.tabs1-menu1 .tab img{
+    width: 100%;
+	height: auto;
+	object-fit: cover;
+}
+.tabs1-menu1 .tab:hover {
+    opacity: 0.80;
+}
+.tabs1-menu1 .tab.active {
+    opacity: 0.50;
+}
+
+/* CONTENEUR DU CONTENU */
+.tabs1-content1 {
+    width: 100%;
+}
+
+/* CONTENU CACHÉ */
+.tabs1-content1 .tab-content {
+    display: none;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 0;
+}
+
+/* CONTENU ACTIF */
+.tabs1-content1 .tab-content.active {
+    display: block;
+}
+
+
