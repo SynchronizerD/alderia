@@ -518,7 +518,7 @@ body.iframe-page {
 .alderia-volumes{
 	background: url("images/box/mythe.png") top center no-repeat;
 	background-size: 773px;
-	padding: 10px;
+	padding: 210px 10px 10px 10px;
 }
 .alderia-cartographie{
 	background: url("images/box/cartographie.png") top center no-repeat;
@@ -530,7 +530,6 @@ body.iframe-page {
 
 /* CONTENEUR */
 .tabs1-container1 {
-	margin-top: 210px;
     width: 100%;
 }
 .tabs1-container1 h1{
