@@ -249,10 +249,16 @@
 </div>
 	
 <!-- JAVASCRIPT -->
-<script>
-document.querySelectorAll('.accordion-title').forEach(title => {
 
-    title.addEventListener('click', function (e) {
+<!-- JAVASCRIPT ALDERIA -->
+<script>
+$(document).ready(function () {
+
+    /* =====================================
+       1. ACCORDÉON DU MENU
+    ===================================== */
+
+    $(document).on('click', '.accordion-title', function (e) {
 
         e.stopPropagation();
 
@@ -260,112 +266,181 @@ document.querySelectorAll('.accordion-title').forEach(title => {
 
         if (!currentGroup) return;
 
-        // CAS PARTICULIER : ALDERIA
+        // Sous-groupe Alderia indépendant
         if (currentGroup.classList.contains('accordion-subgroup')) {
-
             currentGroup.classList.toggle('active');
-
             return;
         }
 
-        // État du menu principal
+        // État actuel du groupe
         const isOpen = currentGroup.classList.contains('active');
 
-        // Fermer tous les menus principaux
+        // Fermer les groupes principaux
         document.querySelectorAll('.accordion > .accordion-group').forEach(group => {
             group.classList.remove('active');
         });
 
-        // Ouvrir le menu principal cliqué
+        // Ouvrir le groupe sélectionné
         if (!isOpen) {
             currentGroup.classList.add('active');
         }
 
     });
 
-});
-</script>
-	
-<script>
-// Un seul script pour tous les blocs .slider de la page
-document.querySelectorAll('.slider').forEach(function (slider) {
-  var slides = slider.querySelectorAll('.slide');
-  var delay  = parseInt(slider.dataset.delay, 10) || 4000;
-  var current = 0, timer;
- 
-  var dots = document.createElement('div');
-  dots.className = 'dots';
-  slides.forEach(function (_, i) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-label', 'Slide ' + (i + 1));
-    b.addEventListener('click', function () { show(i); restart(); });
-    dots.appendChild(b);
-  });
-  slider.appendChild(dots);
-  var buttons = dots.querySelectorAll('button');
- 
-  function show(n) {
-    slides[current].classList.remove('active');
-    buttons[current].classList.remove('active');
-    current = (n + slides.length) % slides.length;
-    slides[current].classList.add('active');
-    buttons[current].classList.add('active');
-  }
-  function restart() {
-    clearInterval(timer);
-    timer = setInterval(function () { show(current + 1); }, delay);
-  }
- 
-  slider.addEventListener('mouseenter', function () { clearInterval(timer); });
-  slider.addEventListener('mouseleave', restart);
- 
-  show(0);
-  restart();
-});
-</script>	
-	
-<script>
-$(document).ready(function () {
 
-    // Accueil par défaut
-    $('#page-alderia').load('pages/accueil.html');
+    /* =====================================
+       2. SLIDERS AUTOMATIQUES
+    ===================================== */
 
-    // Navigation du menu
-    $(document).on('click', '[data-page]', function (e) {
-        e.preventDefault();
+    document.querySelectorAll('.slider').forEach(function (slider) {
 
-        let page = $(this).attr('href');
+        const slides = slider.querySelectorAll('.slide');
 
-        $('#page-alderia').load(page);
+        // Aucun slide : on ignore le slider
+        if (!slides.length) return;
+
+        const delay = parseInt(slider.dataset.delay, 10) || 4000;
+
+        let current = 0;
+        let timer;
+
+        // Création des points de navigation
+        const dots = document.createElement('div');
+        dots.className = 'dots';
+
+        slides.forEach(function (_, i) {
+
+            const button = document.createElement('button');
+
+            button.type = 'button';
+            button.setAttribute('aria-label', 'Slide ' + (i + 1));
+
+            button.addEventListener('click', function () {
+                show(i);
+                restart();
+            });
+
+            dots.appendChild(button);
+
+        });
+
+        slider.appendChild(dots);
+
+        const buttons = dots.querySelectorAll('button');
+
+        // Affichage d'un slide
+        function show(n) {
+
+            slides[current].classList.remove('active');
+            buttons[current].classList.remove('active');
+
+            current = (n + slides.length) % slides.length;
+
+            slides[current].classList.add('active');
+            buttons[current].classList.add('active');
+
+        }
+
+        // Redémarrage du timer
+        function restart() {
+
+            clearInterval(timer);
+
+            timer = setInterval(function () {
+                show(current + 1);
+            }, delay);
+
+        }
+
+        // Pause au survol
+        slider.addEventListener('mouseenter', function () {
+            clearInterval(timer);
+        });
+
+        slider.addEventListener('mouseleave', restart);
+
+        // Initialisation
+        show(0);
+        restart();
 
     });
 
-});
-</script>	
-	
-<script>
-$(document).on('click', '.tab', function () {
 
-    const target = document.getElementById(this.dataset.tab);
+    /* =====================================
+       3. CHARGEMENT DES PAGES AJAX
+    ===================================== */
 
-    if (!target) return;
+    function chargerPage(page) {
 
-    const isAlreadyActive = this.classList.contains('active');
+        $('#page-alderia').load(page, function (response, status, xhr) {
 
-    // Fermer tous les boutons
-    $('.tab').removeClass('active');
+            if (status === 'error') {
 
-    // Fermer tous les contenus
-    $('.tab-content').removeClass('active');
+                console.error(
+                    'Erreur de chargement :',
+                    page,
+                    xhr.status,
+                    xhr.statusText
+                );
 
-    // Ouvrir le contenu sélectionné
-    if (!isAlreadyActive) {
-        $(this).addClass('active');
-        $(target).addClass('active');
+                $('#page-alderia').html(
+                    '<p>Impossible de charger cette page.</p>'
+                );
+
+            }
+
+        });
+
     }
 
+    // Accueil par défaut
+    chargerPage('pages/accueil.html');
+
+    // Navigation du menu
+    $(document).on('click', '[data-page]', function (e) {
+
+        e.preventDefault();
+
+        const page = $(this).attr('href');
+
+        if (!page || page === '#') return;
+
+        chargerPage(page);
+
+    });
+
+
+    /* =====================================
+       4. ONGLETS DES PAGES
+    ===================================== */
+
+    $(document).on('click', '.tab', function () {
+
+        const target = document.getElementById(this.dataset.tab);
+
+        if (!target) return;
+
+        const isAlreadyActive = this.classList.contains('active');
+
+        // Fermer tous les boutons
+        $('.tab').removeClass('active');
+
+        // Fermer tous les contenus
+        $('.tab-content').removeClass('active');
+
+        // Ouvrir le contenu sélectionné
+        if (!isAlreadyActive) {
+
+            $(this).addClass('active');
+            $(target).addClass('active');
+
+        }
+
+    });
+
+
 });
-</script>	
+</script>
+
 </body>
 </html>
