@@ -345,32 +345,27 @@ $(document).ready(function () {
 </script>	
 	
 <script>
-document.querySelectorAll('.tab').forEach(tab => {
+$(document).on('click', '.tab', function () {
 
-    tab.addEventListener('click', function () {
+    const target = document.getElementById(this.dataset.tab);
 
-        const target = document.getElementById(this.dataset.tab);
-        const isAlreadyActive = this.classList.contains('active');
+    if (!target) return;
 
-        // Ferme tous les boutons
-        document.querySelectorAll('.tab').forEach(t => {
-            t.classList.remove('active');
-        });
+    const isAlreadyActive = this.classList.contains('active');
 
-        // Ferme tous les contenus
-        document.querySelectorAll('.tab-content').forEach(content => {
-            content.classList.remove('active');
-        });
+    // Fermer tous les boutons
+    $('.tab').removeClass('active');
 
-        // Si le bouton n'était pas déjà ouvert, on l'ouvre
-        if (!isAlreadyActive) {
-            this.classList.add('active');
-            target.classList.add('active');
-        }
+    // Fermer tous les contenus
+    $('.tab-content').removeClass('active');
 
-    });
+    // Ouvrir le contenu sélectionné
+    if (!isAlreadyActive) {
+        $(this).addClass('active');
+        $(target).addClass('active');
+    }
 
-});	
+});
 </script>	
 </body>
 </html>
