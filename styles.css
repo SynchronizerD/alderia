@@ -7,6 +7,7 @@
 	--gradient1: rgba(240, 228, 234, 1);
     --gradient2: rgba(213, 213, 212, 1);
 	--Opacity1: #ffffff80;
+	--infobulle: #e2e2e1;
 	
 	--txt1: #7890af;
 	--txt2: #29405f;
@@ -23,12 +24,11 @@
 	--font5: 'OratorStd', sans-serif;
 
     /* Sizes Fonts */
-	--size1: 14px;
+	--size1: 13px;
 	--size2: 8px;
 	--size3: 10px;
 	--size4: 19px;
 	--size5: 9px;
-	--size6: 16px;
 
 }	
 	
@@ -554,7 +554,7 @@ body.iframe-page {
 	margin: 0;
 	margin-bottom: 8px;
 	color: var(--txt2);
-	font-size: var(--size6);
+	font-size: var(--size1);
 	font-weight: 600;
 	font-style: italic;
 }
@@ -649,5 +649,150 @@ body.iframe-page {
 .tabs1-content1 .tab-content.active {
     display: block;
 }
+
+
+
+
+
+
+.bloc-rune {
+    margin: 0;
+    padding: 0;
+}
+
+.bloc-rune h4 {
+    margin: 0;
+    padding: 4px;
+    text-align: right;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-style: italic;
+    background-image: url("images/bg10.png");
+    background-repeat: repeat-x;
+}
+
+.bloc-rune-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 15px;
+    border-bottom: 1px solid var(--txt2);
+    margin: 4px 0;
+}
+
+
+
+
+
+.bloc-rune-content1 {
+    width: 150px;
+    text-align: center;
+    margin: 0;
+}
+
+.bloc-rune-content1 p {
+    font-size: var(--size5);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin: 0;
+    padding: 2px 0;
+}
+
+.bloc-rune-content1 span {
+    border-bottom: 0;
+    margin: 0;
+    padding: 1px 0;
+    font-size: var(--size5);
+    font-weight: 600;
+    text-transform: none !important;
+    font-style: normal !important;
+	font-variant:normal !important;
+}
+
+/* Déclencheur */
+.rune-tooltip-trigger {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    text-transform: none !important;
+    font-style: normal !important;
+}
+
+/* Infobulle */
+.rune-tooltip {
+    position: absolute;
+    bottom: 18px;
+    left: 160px;
+    width: 594px;
+    height: 150px;
+    overflow-y: auto;
+    padding: 15px;
+    box-sizing: border-box;
+    background-color: var(--infobulle);
+    font-size: var(--size1) !important;
+    font-weight: normal !important;
+    text-transform: none !important;
+    font-style: normal !important;
+    line-height: 1;
+    text-align: justify;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .2s ease;
+    z-index: 100;
+}
+
+/* Neutraliser les transformations sur les enfants */
+.rune-tooltip * {
+    text-transform: none !important;
+}
+
+/* Zone de maintien du survol */
+.rune-tooltip-trigger::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 150px;
+    width: 594px;
+    height: 40px;
+}
+
+/* Affichage de l'infobulle */
+.rune-tooltip-trigger:hover .rune-tooltip {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+
+
+.bloc-rune-content2 {
+    display: flex;
+    align-items: center;
+	text-align: left;
+    padding: 0;
+    box-sizing: border-box;
+	width: 100%;
+}
+.rune-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+	width: 100%;
+	text-align: left;
+}
+
+.rune-details p {
+    margin: 0;
+    line-height: 1.2;
+	text-align: left;
+}
+
+
+
+
+
+
 
 
