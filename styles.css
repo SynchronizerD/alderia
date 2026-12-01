@@ -28,6 +28,7 @@
 	--size3: 10px;
 	--size4: 19px;
 	--size5: 9px;
+	--size6: 16px;
 
 }	
 	
@@ -518,7 +519,7 @@ body.iframe-page {
 .alderia-volumes{
 	background: url("images/box/mythe.png") top center no-repeat;
 	background-size: 773px;
-	padding: 210px 10px 10px 10px;
+	padding: 210px 10px 60px 10px;
 }
 .alderia-cartographie{
 	background: url("images/box/cartographie.png") top center no-repeat;
@@ -549,6 +550,14 @@ body.iframe-page {
 	font-variant: small-caps;
 	font-weight: 800;
 }
+.tabs1-container1 h3{
+	margin: 0;
+	margin-bottom: 8px;
+	color: var(--txt2);
+	font-size: var(--size6);
+	font-weight: 600;
+	font-style: italic;
+}
 .tabs1-container1 p{
 	margin: 0;
 	margin-bottom: 8px;
@@ -578,6 +587,12 @@ body.iframe-page {
     gap: 5px;
     width: 100%;
 }
+.tabs2-menu2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    width: 100%;
+}
 /* DIV DU MENU */
 .tabs1-menu1 .tab {
     display: flex;
@@ -586,7 +601,20 @@ body.iframe-page {
     transition: .3s;
 	opacity: 1;
 }
+.tabs2-menu2 .tab {
+    display: flex;
+    padding: 0;
+    cursor: pointer;
+    transition: .3s;
+	opacity: 1;
+}
+
 .tabs1-menu1 .tab img{
+    width: 100%;
+	height: auto;
+	object-fit: cover;
+}
+.tabs2-menu2 .tab img{
     width: 100%;
 	height: auto;
 	object-fit: cover;
@@ -594,7 +622,13 @@ body.iframe-page {
 .tabs1-menu1 .tab:hover {
     opacity: 0.80;
 }
+.tabs2-menu2 .tab:hover {
+    opacity: 0.80;
+}
 .tabs1-menu1 .tab.active {
+    opacity: 0.50;
+}
+.tabs2-menu2 .tab.active {
     opacity: 0.50;
 }
 
