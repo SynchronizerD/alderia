@@ -792,7 +792,26 @@ body.iframe-page {
 
 
 
-
-
+.bloc-chrono h4, .chrono-content h4{
+    margin: 0 0 5px 0;
+    padding: 4px;
+    text-align: left;
+    font-weight: 600;
+	font-variant:small-caps;
+    background-image: url("images/bg10.png");
+    background-repeat: repeat-x;
+}
+.chrono-content h5{
+    margin: 0 0 3px 0;
+    padding: 0;
+    text-align: left;
+    font-weight: 600;
+	font-variant:small-caps;
+}
+.bloc-chrono p, .chrono-content p {
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+	text-align: left;
+}
 
 
